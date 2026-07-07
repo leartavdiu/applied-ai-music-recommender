@@ -86,13 +86,20 @@ You can add more tests in `tests/test_recommender.py`.
 
 ## Sample Recommendation Output
 
-Here is a sample of my recommender’s output:
+Here is a sample of my recommender’s output for multiple user profiles:
+
+### High-Energy Pop
 
 ```text
+User profile: {'genre': 'pop', 'mood': 'happy', 'energy': 0.8}
+
 Top recommendations:
 
 Sunrise City - Score: 3.98
 Because: genre match (+2.0); mood match (+1.0); energy closeness (+0.98)
+
+Afterparty Lights - Score: 2.91
+Because: genre match (+2.0); energy closeness (+0.91)
 
 Gym Hero - Score: 2.87
 Because: genre match (+2.0); energy closeness (+0.87)
@@ -100,13 +107,81 @@ Because: genre match (+2.0); energy closeness (+0.87)
 Rooftop Lights - Score: 1.96
 Because: mood match (+1.0); energy closeness (+0.96)
 
-Night Drive Loop - Score: 0.95
-Because: energy closeness (+0.95)
-
-Storm Runner - Score: 0.89
-Because: energy closeness (+0.89)
+Neon Streets - Score: 0.97
+Because: energy closeness (+0.97)
 ```
 
+### Chill Lofi
+
+```text
+User profile: {'genre': 'lofi', 'mood': 'chill', 'energy': 0.4}
+
+Top recommendations:
+
+Midnight Coding - Score: 3.98
+Because: genre match (+2.0); mood match (+1.0); energy closeness (+0.98)
+
+Library Rain - Score: 3.95
+Because: genre match (+2.0); mood match (+1.0); energy closeness (+0.95)
+
+Focus Flow - Score: 3.00
+Because: genre match (+2.0); energy closeness (+1.00)
+
+Study Break - Score: 2.96
+Because: genre match (+2.0); energy closeness (+0.96)
+
+Spacewalk Thoughts - Score: 1.88
+Because: mood match (+1.0); energy closeness (+0.88)
+```
+
+### Deep Intense Rock
+
+```text
+User profile: {'genre': 'rock', 'mood': 'intense', 'energy': 0.9}
+
+Top recommendations:
+
+Storm Runner - Score: 3.99
+Because: genre match (+2.0); mood match (+1.0); energy closeness (+0.99)
+
+Heavy Hearts - Score: 2.80
+Because: genre match (+2.0); energy closeness (+0.80)
+
+Gym Hero - Score: 1.97
+Because: mood match (+1.0); energy closeness (+0.97)
+
+Neon Streets - Score: 1.93
+Because: mood match (+1.0); energy closeness (+0.93)
+
+Afterparty Lights - Score: 0.99
+Because: energy closeness (+0.99)
+```
+
+### Edge Case Sad High Energy
+
+```text
+User profile: {'genre': 'pop', 'mood': 'sad', 'energy': 0.9}
+
+Top recommendations:
+
+Afterparty Lights - Score: 2.99
+Because: genre match (+2.0); energy closeness (+0.99)
+
+Gym Hero - Score: 2.97
+Because: genre match (+2.0); energy closeness (+0.97)
+
+Sunrise City - Score: 2.92
+Because: genre match (+2.0); energy closeness (+0.92)
+
+Heavy Hearts - Score: 1.80
+Because: mood match (+1.0); energy closeness (+0.80)
+
+Storm Runner - Score: 0.99
+Because: energy closeness (+0.99)
+```
+
+
+After adding the stretch features, the terminal also displays recommendations in a formatted table with columns for rank, song, artist, score, and reasons.
 **Screenshot or video** *(optional)*: <!-- Insert a screenshot or demo video link here -->
 
 ---

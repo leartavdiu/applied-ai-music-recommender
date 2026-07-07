@@ -1,11 +1,21 @@
-id,title,artist,genre,mood,energy,tempo_bpm,valence,danceability,acousticness
-1,Sunrise City,Neon Echo,pop,happy,0.82,118,0.84,0.79,0.18
-2,Midnight Coding,LoRoom,lofi,chill,0.42,78,0.56,0.62,0.71
-3,Storm Runner,Voltline,rock,intense,0.91,152,0.48,0.66,0.10
-4,Library Rain,Paper Lanterns,lofi,chill,0.35,72,0.60,0.58,0.86
-5,Gym Hero,Max Pulse,pop,intense,0.93,132,0.77,0.88,0.05
-6,Spacewalk Thoughts,Orbit Bloom,ambient,chill,0.28,60,0.65,0.41,0.92
-7,Coffee Shop Stories,Slow Stereo,jazz,relaxed,0.37,90,0.71,0.54,0.89
-8,Night Drive Loop,Neon Echo,synthwave,moody,0.75,110,0.49,0.73,0.22
-9,Focus Flow,LoRoom,lofi,focused,0.40,80,0.59,0.60,0.78
-10,Rooftop Lights,Indigo Parade,indie pop,happy,0.76,124,0.81,0.82,0.35
+id,title,artist,genre,mood,energy,tempo_bpm,valence,danceability,acousticness,popularity,release_decade,lyrical_complexity,instrumentalness,live_energy
+1,Sunrise City,Neon Echo,pop,happy,0.82,118,0.84,0.79,0.18,78,2020,0.45,0.05,0.62
+2,Midnight Coding,LoRoom,lofi,chill,0.42,78,0.56,0.62,0.71,64,2020,0.25,0.60,0.20
+3,Storm Runner,Voltline,rock,intense,0.91,152,0.48,0.66,0.10,70,2010,0.58,0.08,0.85
+4,Library Rain,Paper Lanterns,lofi,chill,0.35,72,0.60,0.58,0.86,55,2020,0.20,0.72,0.18
+5,Gym Hero,Max Pulse,pop,intense,0.93,132,0.77,0.88,0.05,82,2020,0.40,0.03,0.80
+6,Spacewalk Thoughts,Orbit Bloom,ambient,chill,0.28,60,0.65,0.41,0.92,50,2010,0.10,0.90,0.12
+7,Coffee Shop Stories,Slow Stereo,jazz,relaxed,0.37,90,0.71,0.54,0.89,48,2000,0.50,0.35,0.25
+8,Night Drive Loop,Neon Echo,synthwave,moody,0.75,110,0.49,0.73,0.22,67,2010,0.35,0.30,0.55
+9,Focus Flow,LoRoom,lofi,focused,0.40,80,0.59,0.60,0.78,60,2020,0.18,0.68,0.16
+10,Rooftop Lights,Indigo Parade,indie pop,happy,0.76,124,0.81,0.82,0.35,72,2020,0.48,0.10,0.60
+11,Golden Hour Drive,Luna Vale,indie,dreamy,0.64,102,0.78,0.70,0.42,58,2020,0.52,0.18,0.40
+12,Bassline Rush,DJ Nova,edm,energetic,0.96,128,0.74,0.91,0.04,76,2020,0.22,0.20,0.88
+13,Old Vinyl Love,The Blue Notes,soul,romantic,0.50,88,0.82,0.63,0.68,61,1990,0.62,0.05,0.35
+14,City Shadows,Metro Ghost,hip-hop,moody,0.72,95,0.45,0.84,0.16,69,2010,0.78,0.02,0.50
+15,Mountain Air,Willow Creek,folk,peaceful,0.32,76,0.69,0.46,0.91,46,2000,0.55,0.12,0.22
+16,Afterparty Lights,Starclub,pop,energetic,0.89,122,0.86,0.90,0.08,84,2020,0.38,0.04,0.82
+17,Heavy Hearts,Iron Avenue,rock,sad,0.70,140,0.31,0.55,0.20,63,2000,0.70,0.06,0.72
+18,Ocean Sleep,Blue Horizon,ambient,relaxed,0.22,58,0.66,0.38,0.95,44,2010,0.12,0.95,0.10
+19,Study Break,LoRoom,lofi,focused,0.44,82,0.61,0.64,0.80,57,2020,0.22,0.70,0.18
+20,Neon Streets,Chrome Valley,synthwave,intense,0.83,115,0.52,0.76,0.18,66,2010,0.42,0.28,0.65

@@ -19,6 +19,11 @@ class Song:
     valence: float
     danceability: float
     acousticness: float
+    popularity: float = 50.0
+    release_decade: int = 2020
+    lyrical_complexity: float = 0.5
+    instrumentalness: float = 0.0
+    live_energy: float = 0.5
 
 
 @dataclass
@@ -92,10 +97,7 @@ class Recommender:
 
 
 def load_songs(csv_path: str) -> List[Dict]:
-    """
-    Loads songs from a CSV file.
-    Required by src/main.py
-    """
+    """Load songs from a CSV file and convert numeric fields."""
     songs = []
 
     with open(csv_path, "r", encoding="utf-8") as file:
@@ -113,6 +115,11 @@ def load_songs(csv_path: str) -> List[Dict]:
                 "valence": float(row["valence"]),
                 "danceability": float(row["danceability"]),
                 "acousticness": float(row["acousticness"]),
+                "popularity": float(row.get("popularity", 50)),
+                "release_decade": int(row.get("release_decade", 2020)),
+                "lyrical_complexity": float(row.get("lyrical_complexity", 0.5)),
+                "instrumentalness": float(row.get("instrumentalness", 0.0)),
+                "live_energy": float(row.get("live_energy", 0.5)),
             }
             songs.append(song)
 
@@ -126,23 +133,73 @@ def closeness_score(song_value: float, target_value: float, max_difference: floa
     return max(0, score)
 
 
+def get_mode_weights(mode: str) -> Dict[str, float]:
+    """Return scoring weights for a selected recommendation mode."""
+    modes = {
+        "genre-first": {
+            "genre": 2.5,
+            "mood": 1.0,
+            "energy": 1.0,
+            "tempo": 0.5,
+            "valence": 0.4,
+            "danceability": 0.4,
+            "acousticness": 0.4,
+            "popularity": 0.3,
+            "decade": 0.3,
+            "lyrics": 0.3,
+            "instrumentalness": 0.3,
+            "live_energy": 0.3,
+        },
+        "mood-first": {
+            "genre": 1.0,
+            "mood": 2.5,
+            "energy": 1.0,
+            "tempo": 0.5,
+            "valence": 0.6,
+            "danceability": 0.4,
+            "acousticness": 0.4,
+            "popularity": 0.2,
+            "decade": 0.2,
+            "lyrics": 0.3,
+            "instrumentalness": 0.3,
+            "live_energy": 0.3,
+        },
+        "energy-focused": {
+            "genre": 1.0,
+            "mood": 1.0,
+            "energy": 2.0,
+            "tempo": 1.0,
+            "valence": 0.4,
+            "danceability": 0.7,
+            "acousticness": 0.2,
+            "popularity": 0.3,
+            "decade": 0.2,
+            "lyrics": 0.2,
+            "instrumentalness": 0.2,
+            "live_energy": 0.8,
+        },
+    }
+
+    return modes.get(mode, modes["genre-first"])
+
+
 def score_song(user_prefs: Dict, song: Dict) -> Tuple[float, List[str]]:
-    """
-    Scores a single song against user preferences.
-    Required by recommend_songs() and src/main.py
-    """
+    """Score a single song against user preferences and return reasons."""
+    mode = user_prefs.get("mode", "genre-first")
+    weights = get_mode_weights(mode)
+
     score = 0.0
     reasons = []
 
     if song["genre"].lower() == user_prefs["genre"].lower():
-        score += 2.0
-        reasons.append("genre match (+2.0)")
+        score += weights["genre"]
+        reasons.append(f"genre match (+{weights['genre']:.1f})")
 
     if song["mood"].lower() == user_prefs["mood"].lower():
-        score += 1.0
-        reasons.append("mood match (+1.0)")
+        score += weights["mood"]
+        reasons.append(f"mood match (+{weights['mood']:.1f})")
 
-    energy_points = closeness_score(song["energy"], user_prefs["energy"])
+    energy_points = closeness_score(song["energy"], user_prefs["energy"]) * weights["energy"]
     score += energy_points
     reasons.append(f"energy closeness (+{energy_points:.2f})")
 
@@ -151,12 +208,12 @@ def score_song(user_prefs: Dict, song: Dict) -> Tuple[float, List[str]]:
             song["tempo_bpm"],
             user_prefs["tempo_bpm"],
             max_difference=100
-        )
+        ) * weights["tempo"]
         score += tempo_points
         reasons.append(f"tempo closeness (+{tempo_points:.2f})")
 
     if "valence" in user_prefs:
-        valence_points = closeness_score(song["valence"], user_prefs["valence"]) * 0.5
+        valence_points = closeness_score(song["valence"], user_prefs["valence"]) * weights["valence"]
         score += valence_points
         reasons.append(f"valence closeness (+{valence_points:.2f})")
 
@@ -164,7 +221,7 @@ def score_song(user_prefs: Dict, song: Dict) -> Tuple[float, List[str]]:
         danceability_points = closeness_score(
             song["danceability"],
             user_prefs["danceability"]
-        ) * 0.5
+        ) * weights["danceability"]
         score += danceability_points
         reasons.append(f"danceability closeness (+{danceability_points:.2f})")
 
@@ -172,29 +229,113 @@ def score_song(user_prefs: Dict, song: Dict) -> Tuple[float, List[str]]:
         acousticness_points = closeness_score(
             song["acousticness"],
             user_prefs["acousticness"]
-        ) * 0.5
+        ) * weights["acousticness"]
         score += acousticness_points
         reasons.append(f"acousticness closeness (+{acousticness_points:.2f})")
+
+    if "popularity" in user_prefs:
+        popularity_points = closeness_score(
+            song["popularity"],
+            user_prefs["popularity"],
+            max_difference=100
+        ) * weights["popularity"]
+        score += popularity_points
+        reasons.append(f"popularity closeness (+{popularity_points:.2f})")
+
+    if "release_decade" in user_prefs:
+        decade_points = closeness_score(
+            song["release_decade"],
+            user_prefs["release_decade"],
+            max_difference=50
+        ) * weights["decade"]
+        score += decade_points
+        reasons.append(f"release decade closeness (+{decade_points:.2f})")
+
+    if "lyrical_complexity" in user_prefs:
+        lyrics_points = closeness_score(
+            song["lyrical_complexity"],
+            user_prefs["lyrical_complexity"]
+        ) * weights["lyrics"]
+        score += lyrics_points
+        reasons.append(f"lyrical complexity closeness (+{lyrics_points:.2f})")
+
+    if "instrumentalness" in user_prefs:
+        instrumental_points = closeness_score(
+            song["instrumentalness"],
+            user_prefs["instrumentalness"]
+        ) * weights["instrumentalness"]
+        score += instrumental_points
+        reasons.append(f"instrumentalness closeness (+{instrumental_points:.2f})")
+
+    if "live_energy" in user_prefs:
+        live_points = closeness_score(
+            song["live_energy"],
+            user_prefs["live_energy"]
+        ) * weights["live_energy"]
+        score += live_points
+        reasons.append(f"live energy closeness (+{live_points:.2f})")
 
     return round(score, 2), reasons
 
 
+def apply_diversity_penalty(
+    score: float,
+    reasons: List[str],
+    song: Dict,
+    selected_songs: List[Tuple[Dict, float, str]]
+) -> Tuple[float, List[str]]:
+    """Lower the score if the artist or genre already appears in the selected results."""
+    adjusted_score = score
+    adjusted_reasons = reasons.copy()
+
+    selected_artists = {item[0]["artist"] for item in selected_songs}
+    selected_genres = {item[0]["genre"] for item in selected_songs}
+
+    if song["artist"] in selected_artists:
+        adjusted_score -= 0.75
+        adjusted_reasons.append("diversity penalty: repeated artist (-0.75)")
+
+    if song["genre"] in selected_genres:
+        adjusted_score -= 0.35
+        adjusted_reasons.append("diversity penalty: repeated genre (-0.35)")
+
+    return max(0, round(adjusted_score, 2)), adjusted_reasons
+
+
 def recommend_songs(user_prefs: Dict, songs: List[Dict], k: int = 5) -> List[Tuple[Dict, float, str]]:
-    """
-    Functional implementation of the recommendation logic.
-    Required by src/main.py
-    """
+    """Rank songs by score and return the top k recommendations."""
     scored_songs = []
 
     for song in songs:
         score, reasons = score_song(user_prefs, song)
-        explanation = "; ".join(reasons)
-        scored_songs.append((song, score, explanation))
+        scored_songs.append((song, score, reasons))
 
-    ranked_songs = sorted(
-        scored_songs,
-        key=lambda rec: rec[1],
-        reverse=True
-    )
+    pool = sorted(scored_songs, key=lambda rec: rec[1], reverse=True)
+    selected = []
 
-    return ranked_songs[:k]
+    while pool and len(selected) < k:
+        best_index = 0
+        best_item = None
+        best_adjusted_score = -1
+        best_adjusted_reasons = []
+
+        for index, item in enumerate(pool):
+            song, base_score, reasons = item
+            adjusted_score, adjusted_reasons = apply_diversity_penalty(
+                base_score,
+                reasons,
+                song,
+                selected
+            )
+
+            if adjusted_score > best_adjusted_score:
+                best_index = index
+                best_item = song
+                best_adjusted_score = adjusted_score
+                best_adjusted_reasons = adjusted_reasons
+
+        explanation = "; ".join(best_adjusted_reasons)
+        selected.append((best_item, best_adjusted_score, explanation))
+        pool.pop(best_index)
+
+    return selected
