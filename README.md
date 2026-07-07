@@ -125,6 +125,12 @@ Use this section to document the experiments you ran. For example:
 - What happened when you added tempo or valence to the score
 - How did your system behave for different types of users
 
+I tested the recommender with different user profiles to see if the results changed in a way that made sense. The High-Energy Pop profile recommended songs like Sunrise City and Gym Hero because they matched pop, happy, or high energy. The Deep Intense Rock profile ranked Storm Runner first because it matched rock, intense mood, and high energy.
+
+I also tested an edge case profile with sad mood but high energy. Gym Hero ranked first even though it is not a sad song. It ranked high because it matched pop and had energy close to 0.9. This shows that the system can be correct mathematically but still not fully match the emotional vibe a user wants.
+
+For my small experiment, I temporarily removed mood from the score. Without mood, the system relied more on genre and energy. The results were still ranked, but they felt less accurate for the actual vibe of the song, so I decided mood should stay in the scoring rule.
+
 ---
 
 ## Limitations and Risks
@@ -139,6 +145,10 @@ Examples:
 
 You will go deeper on this in your model card.
 
+This recommender has some clear limitations. It only uses a small song catalog, so it cannot represent every type of music or every kind of listener. It also does not understand lyrics, artist meaning, language, culture, or why a song feels emotional to a person.
+
+Another limitation is that the system can over-prioritize genre and energy. For example, Gym Hero ranked high for the sad high-energy profile because it matched pop and high energy, even though it did not match the sad mood. This shows that the recommender can produce results that make sense by score but do not always feel perfect to a real listener.
+
 ---
 
 ## Reflection
@@ -152,5 +162,7 @@ Write 1 to 2 paragraphs here about what you learned:
 - about how recommenders turn data into predictions
 - about where bias or unfairness could show up in systems like this
 
+This project helped me understand how recommender systems turn data into predictions. The system does not actually “know” what music someone likes. It uses features like genre, mood, and energy to calculate a score, then ranks the songs based on that score.
 
+I also learned that bias or unfairness can show up when the dataset is small or when the scoring weights are too strong. If one genre or mood appears more often, the system may recommend it more. If genre is weighted too heavily, the system might ignore songs that have the right mood or energy but belong to a different genre.
 
