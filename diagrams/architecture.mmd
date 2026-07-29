@@ -1,0 +1,25 @@
+flowchart TD
+    A[User Preference Profiles] --> B[main.py]
+    C[data/songs.csv] --> D[load_songs]
+    D --> E[Song Catalog]
+
+    B --> F[recommend_songs]
+    E --> F
+
+    F --> G[score_song]
+    H[Scoring Modes] --> G
+    I[Genre-First Mode] --> H
+    J[Mood-First Mode] --> H
+    K[Energy-Focused Mode] --> H
+
+    G --> L[Diversity Penalty]
+    L --> M[Ranked Recommendations]
+
+    M --> N[Formatted Terminal Table]
+    M --> O[Recommendation Reasons]
+
+    P[pytest Tests] --> Q[Reliability Check]
+    Q --> F
+
+    R[Human Review] --> S[Model Card and README]
+    M --> R
